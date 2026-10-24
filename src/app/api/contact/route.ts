@@ -97,22 +97,37 @@ export async function POST(request: Request) {
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (tooManyRequests(ip)) return reply(429, { ok: false, error: "too_many_requests" });
 
-  const time = new Date().toLocaleString("en-GB", {
+  const when = new Date().toLocaleString("en-GB", {
     timeZone: "Asia/Tehran",
-    dateStyle: "medium",
-    timeStyle: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
   });
 
+  // Telegram has no headings, so the "header" is a bold title line plus a small italic line and a
+  // divider. Only tags Telegram supports are used: <b>, <i>, <code>, <blockquote>.
+  // Long messages go in a collapsed (expandable) quote so the chat stays easy to scan.
+  const quote = message.length > 350 ? "<blockquote expandable>" : "<blockquote>";
   const text = [
-    "📩 <b>New portfolio message</b>",
+    "📩 <b>NEW MESSAGE</b>",
+    `<i>amirrahemi.com · ${lang === "fa" ? "Persian" : "English"} · ${when} (Tehran)</i>`,
+    "━━━━━━━━━━━━━━━",
     "",
-    `<b>Name:</b> ${escapeHtml(name)}`,
-    `<b>Email:</b> ${escapeHtml(email)}`,
-    `<b>Site language:</b> ${lang === "fa" ? "Persian" : "English"}`,
-    `<b>Time:</b> ${time} (Tehran)`,
+    "<b>FROM</b>",
+    escapeHtml(name),
+    `<code>${escapeHtml(email)}</code>`,
     "",
-    `<blockquote>${escapeHtml(message)}</blockquote>`,
+    "<b>MESSAGE</b>",
+    `${quote}${escapeHtml(message)}</blockquote>`,
   ].join("\n");
+
+  // One tap to answer: opens a Gmail draft to the sender (Telegram buttons only open web links).
+  const subject = encodeURIComponent("Re: Your message on amirrahemi.com");
+  const replyUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${subject}`;
+  const replyMarkup = {
+    inline_keyboard: [[{ text: "✉️ Reply by email", url: replyUrl }, { text: "🌐 Open site", url: "https://www.amirrahemi.com" }]],
+  };
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
@@ -120,7 +135,7 @@ export async function POST(request: Request) {
     const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML", disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML", disable_web_page_preview: true, reply_markup: replyMarkup }),
       signal: controller.signal,
     });
     const data = (await response.json().catch(() => ({}))) as { ok?: boolean; description?: string };
