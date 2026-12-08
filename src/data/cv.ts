@@ -41,13 +41,6 @@ export const cv = {
       url: "https://draw.amirrahemi.com/",
     },
     {
-      title: "Sportorthopädie Berlin — Clinic Website",
-      description: "A redesigned German and English website for an orthopaedic clinic in Berlin, with treatment pages and an appointment form.",
-      tech: "Astro, TypeScript, Tailwind CSS",
-      link: "dr.amirrahemi.com",
-      url: "https://dr.amirrahemi.com/",
-    },
-    {
       title: "Real Estate Website",
       description: "A real-estate website in English and Persian with search, filters, listing pages and saved favorites.",
       tech: "Next.js, TypeScript, Tailwind CSS",
@@ -99,11 +92,6 @@ export const cvFa = {
     },
     {
       ...cv.projects[3],
-      title: "Sportorthopädie Berlin — وب‌سایت کلینیک",
-      description: "بازطراحی وب‌سایت یک کلینیک ارتوپدی در برلین به دو زبان آلمانی و انگلیسی، با صفحه‌های درمان و فرم درخواست نوبت.",
-    },
-    {
-      ...cv.projects[4],
       title: "وب‌سایت املاک",
       description: "یک وب‌سایت املاک به دو زبان انگلیسی و فارسی با جستجو، فیلتر، صفحه آگهی و ذخیره علاقه‌مندی‌ها.",
     },

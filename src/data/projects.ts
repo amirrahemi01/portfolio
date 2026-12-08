@@ -1,8 +1,6 @@
 import LOGO_TICKER from "@/assets/image/projects/logo-ticker.webp";
 import IMG_TICKER from "@/assets/image/projects/ticker.webp";
 import LOGO_TELEGRAM from "@/assets/image/projects/logo-telegram.webp";
-import IMG_CLINIC from "@/assets/image/projects/clinic.webp";
-import LOGO_CLINIC from "@/assets/image/projects/logo-clinic.webp";
 import IMG_AMLAK from "@/assets/image/projects/amlak.webp";
 import LOGO_AMLAK from "@/assets/image/projects/logo-amlak.webp";
 import LOGO_BELAMI from "@/assets/image/projects/logo-belami.webp";
@@ -174,33 +172,6 @@ export const projectsData: ProjectData[] = [
     year: "2026",
     role: { en: "Full-stack developer", fa: "توسعه‌دهنده فول‌استک" },
     duration: { en: "2 months", fa: "۲ ماه" },
-    status: { en: "Completed", fa: "تکمیل‌شده" },
-  },
-  {
-    id: "clinic",
-    slug: "sportorthopaedie",
-    title: { en: "Sportorthopädie Berlin", fa: "Sportorthopädie Berlin" },
-    subtitle: { en: "Orthopaedic clinic website", fa: "وب‌سایت کلینیک ارتوپدی" },
-    shortDescription: {
-      en: "A redesigned two-language (German and English) website for an orthopaedic clinic in Berlin, built with Astro.",
-      fa: "بازطراحی وب‌سایت یک کلینیک ارتوپدی در برلین، به دو زبان آلمانی و انگلیسی، ساخته‌شده با Astro.",
-    },
-    longDescription: {
-      en: "A complete redesign of an orthopaedic clinic website in Berlin, rebuilt from the original content. It has German and English versions with proper language routes, patient information with insurance, costs and an FAQ, a page about the doctor, events, reviews, and a contact page with an appointment request form, map and opening hours. The appointment form is a UI-only demo.",
-      fa: "بازطراحی کامل وب‌سایت یک کلینیک ارتوپدی در برلین که از روی محتوای اصلی دوباره ساخته شد. نسخه آلمانی و انگلیسی با مسیرهای زبان درست دارد و اطلاعات بیماران شامل بیمه، هزینه‌ها و سؤالات متداول، صفحه معرفی پزشک، رویدادها، نظرات و صفحه تماس با فرم درخواست نوبت، نقشه و ساعات کاری را در بر می‌گیرد. فرم نوبت‌دهی فقط نمایشی است.",
-    },
-    cover: IMG_CLINIC,
-    logo: LOGO_CLINIC,
-    screenshots: [],
-    tags: ["Frontend", "Multi-language"],
-    techStack: ["Astro", "TypeScript", "Tailwind CSS"],
-    links: {
-      live: "https://dr.amirrahemi.com/",
-      github: "https://github.com/amirrahemi01/sportorthopaedie.berlin",
-    },
-    year: "2026",
-    role: { en: "Frontend developer", fa: "توسعه‌دهنده فرانت‌اند" },
-    duration: { en: "1 month", fa: "۱ ماه" },
     status: { en: "Completed", fa: "تکمیل‌شده" },
   },
   {
